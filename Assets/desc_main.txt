@@ -1,0 +1,1 @@
+This application serves as a dedicated, real-time middleware interface designed to bridge the data gap between healthcare facilities and eligible blood donors. By establishing a direct peer-to-institution network, the platform streamlines the blood procurement workflow, optimizing supply chain efficiency for critical blood products.
