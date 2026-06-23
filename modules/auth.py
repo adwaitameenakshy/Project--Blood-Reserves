@@ -1,34 +1,48 @@
-from database import execute_query, fetch_one
-import uuid
+from modules.database import (
+    execute_query,
+    fetch_one
+)
 
-def generate_id(prefix):
-    return prefix + str(uuid.uuid4())[:8]
 
-def donor_signup(name, email, password, gender, blood_group):
-    donor_id = generate_id("D")
+# ==========================================
+# DONOR LOGIN
+# ==========================================
 
-    query = """
-    INSERT INTO donor_table (donor_id, name, email, password, gender, blood_group)
-    VALUES (%s, %s, %s, %s, %s, %s)
-    """
-
-    execute_query(query, (donor_id, name, email, password, gender, blood_group))
-    return donor_id
-
-def hospital_signup(name, email, password, address):
-    hospital_id = generate_id("H")
+def donor_login(
+        donor_id,
+        password
+):
 
     query = """
-    INSERT INTO hospital (hospital_id, name, email, password, address)
-    VALUES (%s, %s, %s, %s, %s)
+    SELECT *
+    FROM donor_table
+    WHERE donor_id=%s
+    AND password=%s
     """
 
-    execute_query(query, (hospital_id, name, email, password, address))
-    return hospital_id
+    return fetch_one(
+        query,
+        (donor_id, password)
+    )
 
 
-def login(table, user_id):
-    if table == "donor":
-        return fetch_one("SELECT * FROM donor_table WHERE donor_id=%s", (user_id,))
-    else:
-        return fetch_one("SELECT * FROM hospital WHERE hospital_id=%s", (user_id,))
+# ==========================================
+# HOSPITAL LOGIN
+# ==========================================
+
+def hospital_login(
+        hospital_id,
+        password
+):
+
+    query = """
+    SELECT *
+    FROM hospital_table
+    WHERE hospital_id=%s
+    AND password=%s
+    """
+
+    return fetch_one(
+        query,
+        (hospital_id, password)
+    )

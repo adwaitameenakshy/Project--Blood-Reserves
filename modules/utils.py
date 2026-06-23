@@ -1,90 +1,118 @@
-import hashlib
 import random
-import string
 import socket
 
-from datetime import datetime
+from datetime import date
 
 
-# =========================
-# HASH PASSWORD
-# =========================
-
-def hash_password(password):
-    return hashlib.sha256(password.encode()).hexdigest()
-
-
-# =========================
-# VERIFY PASSWORD
-# =========================
-
-def verify_password(password, hashed_password):
-    return hash_password(password) == hashed_password
-
-
-# =========================
-# GENERATE DONOR ID
-# =========================
+# ==========================================
+# DONOR ID GENERATION
+# ==========================================
 
 def generate_donor_id():
-    number = random.randint(10000, 99999)
-    return f"DONOR{number}"
+
+    return f"DONOR{random.randint(10000,99999)}"
 
 
-# =========================
-# GENERATE HOSPITAL ID
-# =========================
+# ==========================================
+# HOSPITAL ID GENERATION
+# ==========================================
 
 def generate_hospital_id():
-    number = random.randint(10000, 99999)
-    return f"HOSP{number}"
+
+    return f"HOSP{random.randint(10000,99999)}"
 
 
-# =========================
-# CHECK INTERNET CONNECTION
-# =========================
+# ==========================================
+# INTERNET CHECK
+# ==========================================
 
-def check_internet():
+def internet_available():
+
     try:
-        socket.create_connection(("8.8.8.8", 53), timeout=3)
+
+        socket.create_connection(
+            ("8.8.8.8", 53),
+            timeout=3
+        )
+
         return True
-    except OSError:
+
+    except:
+
         return False
 
 
-# =========================
+# ==========================================
+# DONATION ELIGIBILITY
+# ==========================================
+
+def is_eligible(last_donation_date, gender):
+
+    if last_donation_date is None:
+        return True
+
+    days_passed = (
+        date.today() - last_donation_date
+    ).days
+
+    if gender.lower() == "male":
+
+        return days_passed >= 90
+
+    elif gender.lower() == "female":
+
+        return days_passed >= 120
+
+    return False
+
+
+# ==========================================
 # BLOOD COMPATIBILITY
-# =========================
+# ==========================================
 
 COMPATIBILITY = {
 
     "O-": [
-        "O-", "O+", "A-", "A+",
-        "B-", "B+", "AB-", "AB+"
+        "O-","O+",
+        "A-","A+",
+        "B-","B+",
+        "AB-","AB+"
     ],
 
     "O+": [
-        "O+", "A+", "B+", "AB+"
+        "O+",
+        "A+",
+        "B+",
+        "AB+"
     ],
 
     "A-": [
-        "A-", "A+", "AB-", "AB+"
+        "A-",
+        "A+",
+        "AB-",
+        "AB+"
     ],
 
     "A+": [
-        "A+", "AB+"
+        "A+",
+        "AB+"
     ],
 
     "B-": [
-        "B-", "B+", "AB-", "AB+"
+        "B-",
+        "B+",
+        "AB-",
+        "AB+"
     ],
 
     "B+": [
-        "B+", "AB+"
+        "B+",
+        "AB+"
     ],
 
     "AB-": [
-        "AB-", "AB+"
+        "AB-",
+        "AB+"
     ],
 
     "AB+": [
@@ -93,30 +121,14 @@ COMPATIBILITY = {
 }
 
 
-# =========================
-# CHECK BLOOD COMPATIBILITY
-# =========================
+def is_compatible(
+        donor_group,
+        required_group
+):
 
-def is_compatible(donor_group, requested_group):
-    compatible_groups = COMPATIBILITY.get(donor_group, [])
+    compatible = COMPATIBILITY.get(
+        donor_group,
+        []
+    )
 
-    return requested_group in compatible_groups
-
-
-# =========================
-# CHECK DONATION ELIGIBILITY
-# =========================
-
-def is_eligible(last_donation_date, gender):
-
-    if not last_donation_date:
-        return True
-
-    today = datetime.today().date()
-
-    difference = (today - last_donation_date).days
-
-    if gender.lower() == "male":
-        return difference >= 90
-
-    return difference >= 120
+    return required_group in compatible

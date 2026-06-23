@@ -1,44 +1,137 @@
 import mysql.connector
 
+from modules.config import DB_CONFIG
+
+
 def get_connection():
+
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="project_bloodbank",
-        charset="utf8"
+
+        host=DB_CONFIG["host"],
+
+        user=DB_CONFIG["user"],
+
+        password=DB_CONFIG["password"],
+
+        database=DB_CONFIG["database"],
+
+        charset=DB_CONFIG["charset"]
+
     )
 
-def execute_query(query, values=None):
+
+def execute_query(
+        query,
+        values=None
+):
+
     conn = get_connection()
+
     cursor = conn.cursor()
 
-    cursor.execute(query, values or ())
-    conn.commit()
+    try:
 
-    cursor.close()
-    conn.close()
+        if values:
 
-def fetch_query(query, values=None):
+            cursor.execute(
+                query,
+                values
+            )
+
+        else:
+
+            cursor.execute(
+                query
+            )
+
+        conn.commit()
+
+        return cursor.rowcount
+
+    except Exception:
+
+        conn.rollback()
+
+        raise
+
+    finally:
+
+        cursor.close()
+
+        if conn.is_connected():
+
+            conn.close()
+
+
+def fetch_all(
+        query,
+        values=None
+):
+
     conn = get_connection()
-    cursor = conn.cursor(dictionary=True)
 
-    cursor.execute(query, values or ())
-    result = cursor.fetchall()
+    cursor = conn.cursor(
+        dictionary=True
+    )
 
-    cursor.close()
-    conn.close()
+    try:
 
-    return result
+        if values:
 
-def fetch_one(query, values=None):
+            cursor.execute(
+                query,
+                values
+            )
+
+        else:
+
+            cursor.execute(
+                query
+            )
+
+        return cursor.fetchall()
+
+    finally:
+
+        cursor.close()
+
+        if conn.is_connected():
+
+            conn.close()
+
+
+def fetch_one(
+        query,
+        values=None
+):
+
     conn = get_connection()
-    cursor = conn.cursor(dictionary=True)
 
-    cursor.execute(query, values or ())
-    result = cursor.fetchone()
+    cursor = conn.cursor(
+        dictionary=True
+    )
 
-    cursor.close()
-    conn.close()
+    try:
 
-    return result
+        if values:
+
+            cursor.execute(
+                query,
+                values
+            )
+
+        else:
+
+            cursor.execute(
+                query
+            )
+
+        return cursor.fetchone()
+
+    finally:
+
+        cursor.close()
+
+        if conn.is_connected():
+
+            conn.close()

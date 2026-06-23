@@ -1,39 +1,73 @@
-# =========================
-# DATABASE CONFIG
-# =========================
+# ==========================================
+# BLOODBRIDGE CONFIGURATION
+# ==========================================
+
+APP_NAME = "BloodBridge"
+
+# ==========================================
+# DATABASE
+# ==========================================
 
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "root",
-    "database": "project_bloodbank",
+    "password": "root123",
+    "database": "bloodbridge",
     "charset": "utf8"
 }
 
+# ==========================================
+# ASSETS
+# ==========================================
 
-# =========================
-# APP CONFIG
-# =========================
+LOGO_PATH = "assets/Logo.jpeg"
 
-APP_NAME = "Blood Bank"
+PROFILE_ICON_PATH = "assets/profile icon.jpg"
 
-WINDOW_SIZE = "600x500"
+DESCRIPTION_FILE = "assets/desc_main.txt"
 
+# ==========================================
+# APP COLORS
+# ==========================================
 
-# =========================
-# UI COLORS
-# =========================
+MAIN_GREEN = "#2E8B57"
 
-COLORS = {
-    "donor_theme": "lightcoral",
-    "hospital_theme": "lightgreen",
-    "background": "white"
-}
+DONOR_RED = "#B22222"
 
+HEADER_BLUE = "#1F6AA5"
 
-# =========================
-# SYSTEM SETTINGS
-# =========================
+BACKGROUND = "#F5F5F5"
 
-MIN_DONATION_GAP_MALE_MONTHS = 3
-MIN_DONATION_GAP_FEMALE_MONTHS = 4
+# ==========================================
+# ELIGIBILITY RULES
+# ==========================================
+
+MALE_WAIT_DAYS = 90
+
+FEMALE_WAIT_DAYS = 120
+
+# ==========================================
+# AUTO LOGIN
+# ==========================================
+
+AUTO_LOGIN_FILE = "temp/autologin.dat"
+
+# ==========================================
+# BACKUPS
+# ==========================================
+
+BACKUP_FOLDER = "backups"
+
+EXPORT_FOLDER = "exports"
+
+# ==========================================
+# APP SETTINGS
+# ==========================================
+
+ANIMATION_SPEED = 50
+
+NOTIFICATION_CHECK_SECONDS = 30
+
+WINDOW_WIDTH = 1200
+
+WINDOW_HEIGHT = 700
